@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html ng-app="formApp">
+  <head>
+    <title>AngularJS Form Validation</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+      .error-message{
+        color:rgb(217, 228, 18);
+        font-size:13px;
+      }
+      input.ng-invalid.ng-touched{
+        border-color:rgb(196, 18, 18);
+        }
+      input.ng-valid.ng-touched{
+        border-color:rgb(64, 31, 184);
+      }
+      </style>
+      </head>
+      <body ng-controller="FormController">
+        <h2>Registration Form</h2>
+        <form name="userForm" ng-submit="submitForm(userForm.$valid)" novalidate>
+
+
+          <label>name:</label><br>
+          <input type="text" name="name"ng-model="user.name" required>
+          <div class="error-message" ng-show="userForm.name.$ng-touched && userForm.name.$invalid">
+            Name is required.
+            </div>
+            <br><br>
+
+            <label>Email:</label><br>
+            <input type="Email" name="Email"ng-model="user.Email" required>
+            <div class="error-message" ng-show="userForm.Email.$touched && userForm.Email.$invalid">
+              <span ng-show="userForm.Email.$error.Email">Enter a valid Email address.</span>
+              </div><br>
+
+
+
+              <label>Age:</label><br>
+            <input type="number" name="Age"ng-model="user.Age" required min="18" max="60">
+            <div class="error-message" ng-show="userForm.Age.$touched && userForm.Age.$invalid">
+              <span ng-show="userForm.age.$error.required">Age is required.</span>
+              <span ng-show="userForm.age.$error.min">Minimum age is 18.</span>
+              <span ng-show="userForm.age.$error.max">Maximum age is 60.</span>
+              </div><br>
+
+              <button type="submit">Submit</button>
+              </form>
+
+              <div ng-if="submitted">
+                <h3> Form submitted Successfully!</h3>
+                <p><strong>Name:</strong>{{user.name}}</p>
+                <p><strong>Email:</strong>{{user.email}}</p>
+                <p><strong>Age:</strong>{{user.age}}</p>
+                </div>
+
+
+                <script>
+                  angular.module('formApp',[]).controller('FormController',function($scope){
+                    $scope.user={};
+                    $scope.submitted=false;
+                    $scope.submitForm=function(isValid){
+                      if(isValid){
+                        $scope.submitted=true;
+                      } else{
+                        $scope.submitted=false;
+                      }
+                      };
+                    });
+                    </script>
+                    </body>
+                    </html>
+                  
